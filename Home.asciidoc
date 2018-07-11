@@ -1,0 +1,32 @@
+Welcome to the learning-Linux wiki!
+Linux常用压缩解压工具：
+*.zip zip程序打包压缩文件
+*.rar rar程序压缩的文件
+*.7z 7zip程序压缩的文件
+*.tar tar程序打包，未压缩的文件
+*.gz gzip程序（GNU zip）压缩的文件
+*.xz xz程序压缩的文件
+*.bz2 bizp2程序压缩的文件
+*.tar.gz tar打包，gizp程序压缩的文件
+*.tar.xz tar打包，xz程序压缩的文件
+*tar.bz2 tar打包，bzip2程序压缩的文件
+重点 zip，tar：
+//将目录/home/shiyanlou/Desktop打包成一个文件，并查看打包后文件的大小和类型。
+$ cd /home/shiyanlou
+$ zip -r -q -o shiyanlou.zip /home/shiyanlou/Desktop //-r参数表示递归打包包含子目录的全部内容，-q参数表示为安静模式，即不想屏幕输出信息，-o，表示输出文件，须在其后紧跟打包输出文件名
+$ du -h shiyanlou.zip //du命令查看打包后文件的大小
+$ file shiyanlou.zip 
+
+$ zip -r -9 -q -o shiyanlou_9.zip /home/shiyanlou/Desktop -x ~/*.zip //-[-9]用于压缩级别，1表示最快压缩但体积最大，9表示体积最小但耗时最久 最后的-x为了排除上一次创建的zip文件，否则又会被打包进这一次的压缩文件中（注意：这里只能使用绝对路径）
+$ zip -r -1 -q -o shiyanlou_1.zip /home/shiyanlou/Desktop -x ~/*.zip
+
+$ du -h -d 0 *.zip ~ | sort //分别查看默认压缩级别、最低、最高研所级别及未压缩文件的大小
+h，--human-readable d，--max-depth（所查看文件的深度）
+
+$ zip -r -e -o shiyanlou_encryption.zip /home/shiyanlou/Desktop //-e参数创建加密压缩包
+
+$ unzip shiyanlou.zip //解压当前文件
+$ unzip -q shiyanlou.zip -d ziptest//使用安静模式，将文件解压到指定目录（指定目录不存在会自动创建）
+$ unzip -l shiyanlou.zip//不解压只查看压缩文件内容
+
+$ tar -cf shiyanlou.tar /home/shiyanlou/Desktop //-c表示创建一个tar包文件，-f用于指定创建的文件名（文件名必须紧跟在-f参数之后）可以写成tar -f shiyanlou.tar -c ~
